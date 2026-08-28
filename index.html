@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Workout MVP</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app-root">
+      <section id="prestart-screen" class="prestart-screen">
+        <h1>Home Workout</h1>
+        <p>相机训练 + 实时鼓励。先设置，再开始。</p>
+        <div class="prestart-actions">
+          <button id="start-button" type="button">开始训练</button>
+          <button id="open-settings-button" type="button">设置</button>
+        </div>
+        <p id="prestart-hint" class="prestart-hint">环境检查中...</p>
+      </section>
+
+      <section id="workout-screen" class="workout-screen hidden">
+        <div class="camera-stage">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <canvas id="overlay-canvas"></canvas>
+
+          <div class="hud-row top-left">
+            <div class="chip">
+              <span>状态</span>
+              <strong id="status-text">ready</strong>
+            </div>
+            <div class="chip">
+              <span>动作</span>
+              <strong id="action-text">-</strong>
+            </div>
+          </div>
+
+          <div class="hud-row top-right">
+            <div class="chip">
+              <span>当前阶段</span>
+              <strong id="slot-remaining-text">-</strong>
+            </div>
+            <div class="chip">
+              <span>总剩余</span>
+              <strong id="session-remaining-text">-</strong>
+            </div>
+            <div class="chip">
+              <span>总计数</span>
+              <strong id="total-reps-text">0</strong>
+            </div>
+          </div>
+
+          <div class="hud-row bottom">
+            <button id="overlay-settings-button" type="button">设置</button>
+            <button id="stop-button" type="button" disabled>结束训练</button>
+          </div>
+
+          <div class="subtitle-overlay">
+            <p id="subtitle-text">准备好后点击开始训练</p>
+          </div>
+
+          <div id="pause-overlay" class="overlay hidden">
+            <p>检测不到你了，回到画面后继续</p>
+            <button id="resume-button" type="button">我已回到画面，继续</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="settings-sheet" class="settings-sheet hidden">
+        <div class="settings-card">
+          <h2>训练设置</h2>
+          <label>
+            课程时长
+            <select id="plan-select">
+              <option value="10">10 分钟</option>
+              <option value="20">20 分钟</option>
+            </select>
+          </label>
+
+          <label>
+            催促强度
+            <select id="intensity-select">
+              <option value="loose">催得松</option>
+              <option value="tight">催得紧</option>
+            </select>
+          </label>
+
+          <label>
+            动作灵敏度预设
+            <select id="sensitivity-select">
+              <option value="high">高（宁多不漏）</option>
+              <option value="normal">标准</option>
+              <option value="custom">自定义</option>
+            </select>
+          </label>
+
+          <details id="sensitivity-details">
+            <summary>高级灵敏度参数</summary>
+            <div class="threshold-grid">
+              <div class="th-section">通用</div>
+              <label>最小间隔(ms) <input type="number" id="th-min-gap" min="200" max="800" step="10"></label>
+              <label>可见度阈值 <input type="number" id="th-visibility" min="0.05" max="0.30" step="0.01"></label>
+
+              <div class="th-section">深蹲</div>
+              <label>蹲下角度(&lt;) <input type="number" id="th-squat-down" min="80" max="140" step="5"></label>
+              <label>站起角度(&gt;) <input type="number" id="th-squat-up" min="120" max="175" step="5"></label>
+
+              <div class="th-section">俯卧撑</div>
+              <label>下压角度(&lt;) <input type="number" id="th-pushup-down" min="70" max="130" step="5"></label>
+              <label>撑起角度(&gt;) <input type="number" id="th-pushup-up" min="120" max="175" step="5"></label>
+
+              <div class="th-section">开合跳</div>
+              <label>脚距-张开(&gt;) <input type="number" id="th-jj-open" min="0.8" max="2.5" step="0.1"></label>
+              <label>脚距-合拢(&lt;) <input type="number" id="th-jj-closed" min="0.8" max="2.0" step="0.05"></label>
+
+              <div class="th-section">高抬腿</div>
+              <label>膝盖偏移 <input type="number" id="th-hk-offset" min="-0.08" max="0.10" step="0.01"></label>
+            </div>
+          </details>
+
+          <label>
+            相机方向
+            <select id="camera-mode-select">
+              <option value="user">前置</option>
+              <option value="environment">后置</option>
+            </select>
+          </label>
+
+          <div class="settings-actions">
+            <button id="test-tts-button" type="button">测试语音</button>
+            <button id="close-settings-button" type="button">完成</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+

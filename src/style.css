@@ -1,0 +1,362 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap");
+
+:root {
+  --bg: #f4f2e9;
+  --card: #fffaf0f0;
+  --ink: #1d2a3a;
+  --accent: #ff5d3d;
+  --accent-2: #1d9bf0;
+  --ok: #164a76;
+  --muted: #6a7380;
+  --desktop-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: "Barlow", "Noto Sans SC", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 5%, #ffe6d8 0%, transparent 30%),
+    radial-gradient(circle at 90% 90%, #d8f0ff 0%, transparent 35%),
+    var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.app-root {
+  --phone-max-h: 100dvh;
+  --phone-max-w: 100vw;
+  width: min(calc(var(--phone-max-h) * 9 / 19.5), var(--phone-max-w));
+  aspect-ratio: 9 / 19.5;
+  height: auto;
+  max-height: var(--phone-max-h);
+  max-width: var(--phone-max-w);
+  background: linear-gradient(180deg, #fdf8ee 0%, #f7f2e3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.prestart-screen,
+.workout-screen {
+  width: 100%;
+  height: 100%;
+}
+
+.prestart-screen {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.prestart-screen h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.prestart-screen p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.prestart-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+button,
+select {
+  border: none;
+  border-radius: 12px;
+  padding: 0.72rem 0.82rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+button {
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#start-button {
+  background: linear-gradient(135deg, #ff5d3d, #ff8f45);
+}
+
+#open-settings-button,
+#overlay-settings-button {
+  background: linear-gradient(135deg, #2971b5, #3f8fd6);
+}
+
+#stop-button {
+  background: linear-gradient(135deg, #2f3d4a, #566373);
+}
+
+#test-tts-button {
+  background: linear-gradient(135deg, #17846f, #25b092);
+}
+
+#close-settings-button {
+  background: linear-gradient(135deg, #5c6570, #808b97);
+}
+
+.prestart-hint {
+  margin-top: 0.3rem;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  background: #e9f4ff;
+  border: 1px solid #b8dcff;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.prestart-hint.warning {
+  background: #fff3e8;
+  color: #8e420d;
+  border-color: #ffc797;
+}
+
+.prestart-hint.error {
+  background: #ffe7e7;
+  color: #9c1f1f;
+  border-color: #ffb3b3;
+}
+
+.camera-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+#camera-video,
+#overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+#overlay-canvas {
+  pointer-events: none;
+}
+
+.hud-row {
+  position: absolute;
+  display: flex;
+  gap: 0.48rem;
+  z-index: 4;
+}
+
+.top-left {
+  top: 0.85rem;
+  left: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.top-right {
+  top: 0.85rem;
+  right: 0.75rem;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.bottom {
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.chip {
+  background: var(--card);
+  border: 1px solid rgba(228, 216, 194, 0.92);
+  border-radius: 10px;
+  padding: 0.45rem 0.55rem;
+  display: grid;
+  gap: 0.08rem;
+  min-width: 84px;
+}
+
+.chip span {
+  font-size: 0.72rem;
+  color: #68717e;
+}
+
+.chip strong {
+  font-size: 0.92rem;
+}
+
+.subtitle-overlay {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 1rem;
+  z-index: 4;
+  background: rgba(13, 26, 40, 0.76);
+  color: #eaf3ff;
+  border-radius: 12px;
+  padding: 0.68rem 0.78rem;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.subtitle-overlay p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.28;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.9rem;
+  background: rgba(20, 24, 30, 0.72);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  z-index: 6;
+}
+
+.overlay button {
+  background: var(--accent-2);
+}
+
+.settings-sheet {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 17, 24, 0.4);
+  z-index: 8;
+  display: grid;
+  place-items: end center;
+}
+
+.settings-card {
+  width: 100%;
+  border-radius: 18px 18px 0 0;
+  background: #fffdf7;
+  padding: 1rem;
+  display: grid;
+  gap: 0.72rem;
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.settings-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.settings-card label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 700;
+  color: #374350;
+}
+
+.settings-card select,
+.settings-card input[type="number"] {
+  border: 1px solid #d6d0bf;
+  background: #fffef9;
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.settings-card input[type="number"] {
+  width: 100%;
+}
+
+#sensitivity-details {
+  border: 1px solid #e0d9c8;
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  background: #faf7ef;
+}
+
+#sensitivity-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #4a5260;
+  font-size: 0.88rem;
+}
+
+.threshold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.threshold-grid label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #556070;
+}
+
+.th-section {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--accent);
+  border-bottom: 1px solid #ece5d5;
+  padding-bottom: 0.2rem;
+  margin-top: 0.2rem;
+}
+
+.settings-actions {
+  margin-top: 0.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (min-width: 961px) {
+  body {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .app-root {
+    width: 390px;
+    height: 844px;
+    aspect-ratio: auto;
+    max-width: none;
+    max-height: none;
+    transform: scale(var(--desktop-scale));
+    transform-origin: center center;
+    border-radius: 28px;
+    border: 6px solid #1a1f28;
+    box-shadow:
+      0 30px 60px rgba(16, 24, 34, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+}
+
