@@ -56,11 +56,11 @@ export class EdgeAudioSpeaker implements Speaker {
   private unlocked = false;
 
   constructor() {
-    if (typeof window === "undefined") {
+    if (typeof window === "undefined" || import.meta.env.VITE_VOICE_ASSETS !== "true") {
       return;
     }
     for (const promptId of Object.keys(AUDIO_PATHS) as VoicePromptId[]) {
-      const audio = new Audio(AUDIO_PATHS[promptId]);
+      const audio = new Audio(import.meta.env.BASE_URL + AUDIO_PATHS[promptId].slice(1));
       audio.preload = "auto";
       this.cache.set(promptId, audio);
     }
@@ -134,7 +134,7 @@ export class EdgeAudioSpeaker implements Speaker {
   }
 
   getEngineLabel(): string {
-    return "Edge TTS (local audio)";
+    return this.cache.size ? "Edge TTS (local audio)" : "字幕模式（未安装语音音频）";
   }
 }
 

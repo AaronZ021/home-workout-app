@@ -26,11 +26,12 @@ Open the local URL, choose a plan, allow camera access, and start the session. C
 
 ## Optional voice assets
 
-Generated speech files are deliberately not committed. The visual demo works without them. To generate the bundled Chinese prompts locally:
+Generated speech files are deliberately not committed. The visual demo works without them. By default the app uses subtitles and does not request missing audio files. To generate the bundled Chinese prompts locally:
 
 ```bash
 python3 -m pip install edge-tts
 pnpm tts:edge
+VITE_VOICE_ASSETS=true pnpm build
 ```
 
 The generated MP3 files remain ignored by Git. Review the Edge TTS service and voice terms before redistributing generated audio.
@@ -64,3 +65,7 @@ See [`docs/TECHNICAL_SOLUTION.md`](docs/TECHNICAL_SOLUTION.md) for the implement
 
 MIT. See [`LICENSE`](LICENSE). Third-party dependencies retain their own licenses.
 
+
+## TryAI Lab web preview
+
+Build for the public subpath with `pnpm exec vite build --base /tools/workout/`. The default build omits voice audio; opt in only after generating the files. The hosted preview lives at https://www.tryailab.com/tools/workout/.

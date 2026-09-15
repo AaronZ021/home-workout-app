@@ -188,6 +188,11 @@ export class WorkoutApp {
       this.render();
     });
 
+    if (import.meta.env.VITE_VOICE_ASSETS !== "true") {
+      this.dom.testTtsButton.disabled = true;
+      this.dom.testTtsButton.textContent = "当前使用字幕提示";
+    }
+
     // Preset dropdown fills threshold inputs
     this.dom.sensitivitySelect.addEventListener("change", () => {
       const val = this.dom.sensitivitySelect.value;
@@ -531,7 +536,7 @@ export class WorkoutApp {
 
   private updateButtonStates(): void {
     this.dom.startButton.disabled = this.running || Boolean(this.blockedReason);
-    this.dom.testTtsButton.disabled = Boolean(this.blockedReason);
+    this.dom.testTtsButton.disabled = Boolean(this.blockedReason) || import.meta.env.VITE_VOICE_ASSETS !== "true";
     this.dom.stopButton.disabled = !this.running;
   }
 
