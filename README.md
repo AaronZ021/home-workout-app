@@ -7,7 +7,7 @@ A browser-based workout coach that uses the camera and MediaPipe Pose Landmarker
 - Runs as a Vite web app on desktop or mobile browsers.
 - Processes camera frames in the browser; the app does not upload or store video.
 - Counts four exercise types with deterministic landmark rules.
-- Pauses when no person is visible and resumes when the person returns.
+- Pauses after prolonged absence; the user must return and click Continue to resume.
 - Includes unit tests for repetition counting, plans, session state, and voice pacing.
 
 This is a personal demo, not a medical device or professional fitness assessment. Pose estimates and repetition counts can be wrong. Stop exercising if you feel pain or unwell.
@@ -69,3 +69,7 @@ MIT. See [`LICENSE`](LICENSE). Third-party dependencies retain their own license
 ## TryAI Lab web preview
 
 Build for the public subpath with `pnpm exec vite build --base /tools/workout/`. The default build omits voice audio; opt in only after generating the files. The hosted preview lives at https://www.tryailab.com/tools/workout/.
+
+## Device acceptance and recording
+
+See [the verified audit and phone recording checklist](docs/ACCEPTANCE-2026-09-16.md). Unit tests and a successful build do not establish camera accuracy or thermal stability. The current default is subtitle mode.

@@ -46,3 +46,32 @@ describe("session controller", () => {
   });
 });
 
+
+describe("phone acceptance timing baseline", () => {
+  test("pause freezes the timer and counts until explicit resume", () => {
+    const controller = new WorkoutSessionController(buildWorkoutPlan(10), "loose");
+    controller.start(0);
+    controller.tick({ nowMs: 5100, personPresent: false, repIncrement: 0 });
+    const paused = controller.getSnapshot();
+    expect(paused.status).toBe("paused_no_person");
+    expect(controller.tick({ nowMs: 15000, personPresent: true, repIncrement: 1 })).toEqual([]);
+    expect(controller.getSnapshot()).toEqual(paused);
+    expect(controller.resume(15000)).toEqual([{ type: "session_resumed" }]);
+    controller.tick({ nowMs: 16000, personPresent: true, repIncrement: 1 });
+    expect(controller.getSnapshot().elapsedMs).toBe(paused.elapsedMs + 1000);
+    expect(controller.getSnapshot().totalReps).toBe(1);
+  });
+
+  test.each([10, 20] as const)("completes the full %i minute timeline", minutes => {
+    const controller = new WorkoutSessionController(buildWorkoutPlan(minutes), "loose");
+    controller.start(0);
+    let completions = 0;
+    for (let nowMs = 1000; nowMs <= minutes * 60000; nowMs += 1000) {
+      completions += controller.tick({ nowMs, personPresent: true, repIncrement: 0 })
+        .filter(event => event.type === "session_completed").length;
+    }
+    expect(completions).toBe(1);
+    expect(controller.getSnapshot().remainingMs).toBe(0);
+    expect(controller.getSnapshot().status).toBe("completed");
+  });
+});
